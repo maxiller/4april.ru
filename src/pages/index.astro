@@ -2,106 +2,42 @@
 import Base from '../layouts/Base.astro';
 import { projects } from '../data/projects';
 
+// Первый проект во всю ширину, дальше парами.
+const [first, ...rest] = projects;
 ---
 <Base>
-  <section class="hero wrap">
-    <aside class="left">
-      <hr class="rule" />
-      <p class="caps">Квартиры<br />Дома<br />Пространства<br />Свет</p>
-      <div class="title">
-        <span class="display num">{String(projects.length).padStart(2, '0')}</span>
-        <hr class="rule" />
-        <h1 class="display">Дизайн<br />интерьера</h1>
-        <p class="caps">Москва<br />Петербург<br />Удалённо</p>
-      </div>
-    </aside>
+  <section class="wrap intro">
+    <h1 class="display brand">4 April</h1>
+    <p class="lead">Студия дизайна интерьеров Ангелины Зятниной и&nbsp;Екатерины Коняхиной. Спокойные, светлые пространства для жизни и&nbsp;работы.</p>
+  </section>
 
-    <div class="stack" tabindex="0" aria-label="Лента проектов">
-      {projects.map((p, i) => (
-        <a href={`/portfolio/${p.slug}/`} class="card slab" aria-label={p.title}>
-          <img src={p.cover} alt={p.title} loading={i < 3 ? 'eager' : 'lazy'} />
-          <span class="label caps">{p.title}</span>
-        </a>
-      ))}
-    </div>
-
-    <aside class="right">
-      <p class="caps">Осн.<br />2026</p>
-      <hr class="rule" />
-      <p class="caps motto">Больше,<br />чем<br />просто<br />красиво</p>
-      <p class="caps end">Свет<br />Фактура<br />Уют<br />Навсегда</p>
-      <hr class="rule" />
-    </aside>
+  <section class="wrap feed">
+    {first && (
+      <a href={`/portfolio/${first.slug}/`} class="wide">
+        <div class="card"><img src={first.cover} alt={first.title} /></div>
+        <p class="caption">{first.title}<br /><span class="muted">{first.year}</span></p>
+      </a>
+    )}
+    {rest.map((p) => (
+      <a href={`/portfolio/${p.slug}/`}>
+        <div class="card"><img src={p.cover} alt={p.title} loading="lazy" /></div>
+        <p class="caption">{p.title}<br /><span class="muted">{p.year}</span></p>
+      </a>
+    ))}
   </section>
 </Base>
 
 <style>
-  .hero {
-    display: grid;
-    grid-template-columns: 1fr minmax(0, 600px) 1fr;
-    gap: 2rem;
-    padding: 1rem 0 5rem;
-    min-height: 90vh;
-  }
-  .left, .right { display: flex; flex-direction: column; }
-  .left { justify-content: space-between; gap: 3rem; }
-  .left .title { margin-bottom: auto; margin-top: auto; }
-  .right { align-items: flex-end; text-align: right; justify-content: space-between; }
-  .title .rule { margin: 1rem 0 1.4rem; }
-  .num { font-size: clamp(4rem, 8vw, 6.5rem); color: var(--muted); display: block; }
-  h1 { font-size: clamp(2.8rem, 5vw, 4.4rem); margin-bottom: 1.6rem; }
-  .motto { border-left: 1px solid var(--line); padding-left: 2rem; text-align: left; font-size: .9rem; }
-
-  .stack {
-    height: min(84vh, 860px);
-    overflow-y: auto;
-    scroll-snap-type: y mandatory;
-    scrollbar-width: none;
-    perspective: 1100px;
-    display: flex; flex-direction: column; gap: 4px;
-    padding: calc(min(84vh, 860px) / 2 - 190px) 8px;
-    -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
-    mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
-  }
-  .stack::-webkit-scrollbar { display: none; }
-  .slab {
-    position: relative; display: block; flex: none;
-    height: 380px;
-    scroll-snap-align: center;
-    transform: rotateX(calc(var(--o, 0) * -28deg)) scale(calc(1 - var(--a, 0) * .06));
-    filter: blur(calc(var(--a, 0) * 1.5px));
-    will-change: transform;
-  }
-  .label {
-    position: absolute; left: 1.2rem; bottom: .8rem; color: #fff;
-    opacity: calc(1 - var(--a, 0) * 2); text-shadow: 0 1px 6px #000;
-  }
-
-  @media (max-width: 900px) {
-    .hero { grid-template-columns: 1fr; }
-    .left .caps:first-of-type, .right { display: none; }
-    .stack { order: 2; }
-    .stack { height: 70vh; padding-block: calc(35vh - 130px); }
-    .slab { height: 260px; }
+  .intro { padding-top: 1rem; }
+  .brand { font-size: 33.5vw; margin-left: -.05em; }
+  .lead { max-width: 34rem; font-size: clamp(1.1rem, 1.6vw, 1.4rem); margin: 5rem 0 8rem; }
+  .feed { display: grid; grid-template-columns: 1fr 1fr; gap: 60px 20px; padding-bottom: 4rem; }
+  .feed .card { aspect-ratio: 3 / 2; }
+  .wide { grid-column: 1 / -1; }
+  .wide .card { aspect-ratio: 21 / 9; }
+  @media (max-width: 700px) {
+    .feed { grid-template-columns: 1fr; gap: 40px; }
+    .wide .card { aspect-ratio: 3 / 2; }
+    .lead { margin-bottom: 4rem; }
   }
 </style>
-
-<script>
-  const stack = document.querySelector<HTMLElement>('.stack');
-  if (stack) {
-    const slabs = [...stack.querySelectorAll<HTMLElement>('.slab')];
-    const update = () => {
-      const r = stack.getBoundingClientRect();
-      const mid = r.top + r.height / 2;
-      for (const s of slabs) {
-        const b = s.getBoundingClientRect();
-        const o = Math.max(-1.5, Math.min(1.5, (b.top + b.height / 2 - mid) / r.height * 2));
-        s.style.setProperty('--o', o.toFixed(3));
-        s.style.setProperty('--a', Math.abs(o).toFixed(3));
-      }
-    };
-    stack.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
-    addEventListener('resize', update);
-    update();
-  }
-</script>

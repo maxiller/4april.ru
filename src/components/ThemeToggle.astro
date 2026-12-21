@@ -1,11 +1,12 @@
-<button class="theme caps" type="button" aria-label="Переключить тему">
-  <span class="to-light">Светлая</span><span class="to-dark">Тёмная</span>
+<button class="theme" type="button" aria-label="Переключить тему">
+  <span class="to-dark">Тёмная тема</span><span class="to-light">Светлая тема</span>
 </button>
 <style>
-  .theme { background: none; border: 1px solid var(--line); border-radius: 99px; padding: .2rem .9rem; cursor: pointer; }
-  .to-dark { display: none; }
-  :global([data-theme='light']) .to-light { display: none; }
-  :global([data-theme='light']) .to-dark { display: inline; }
+  .theme { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+  .theme:hover { color: var(--muted); }
+  .to-light { display: none; }
+  :global([data-theme='dark']) .to-light { display: inline; }
+  :global([data-theme='dark']) .to-dark { display: none; }
 </style>
 <script>
   document.querySelector('.theme')?.addEventListener('click', () => {

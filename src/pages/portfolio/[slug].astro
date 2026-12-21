@@ -10,7 +10,7 @@ const { p } = Astro.props;
 <Base title={p.title} description={p.text}>
   <article class="wrap">
     <header class="page-head">
-      <p class="caps">{p.place} · {p.year} · {p.area}</p>
+      <p class="muted">{p.place}, {p.year}, {p.area}</p>
       <h1 class="display">{p.title}</h1>
     </header>
     <div class="card hero-img"><img src={p.cover} alt={p.title} /></div>
@@ -18,11 +18,12 @@ const { p } = Astro.props;
     <div class="grid">
       {p.images.map((src) => <div class="card"><img src={src} alt={p.title} loading="lazy" /></div>)}
     </div>
-    <p class="caps back"><a href="/portfolio/">← Все проекты</a></p>
+    <p class="back"><a href="/portfolio/">← Все проекты</a></p>
   </article>
 </Base>
 <style>
-  .hero-img { aspect-ratio: 16 / 9; }
+  .hero-img { aspect-ratio: 21 / 9; }
+  .page-head .display { font-size: clamp(2.5rem, 7vw, 6rem); }
   .lead { font-size: 1.25rem; max-width: 640px; margin: 2.5rem 0; }
   .back { padding-bottom: 4rem; }
 </style>
