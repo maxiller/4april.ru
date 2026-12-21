@@ -1,43 +1,119 @@
 ---
 import Base from '../layouts/Base.astro';
-import { projects } from '../data/projects';
+import { projects, categories } from '../data/projects';
 
-// Первый проект во всю ширину, дальше парами.
-const [first, ...rest] = projects;
+const hero = projects[0];
 ---
 <Base>
-  <section class="wrap intro">
-    <h1 class="display brand">4&nbsp;April</h1>
-    <p class="lead">Студия дизайна интерьеров Ангелины Зятниной и&nbsp;Екатерины Коняхиной. Спокойные, светлые пространства для жизни и&nbsp;работы.</p>
+  <section class="hero">
+    <div class="panel">
+      <div class="dots" aria-hidden="true"></div>
+      <div class="hero-text">
+        <p class="kicker">Студия дизайна интерьеров</p>
+        <h1 class="display brand">4&nbsp;April</h1>
+        <p class="tag">Спокойные пространства для жизни</p>
+      </div>
+    </div>
+    <a class="photo" href={hero ? `/portfolio/${hero.slug}/` : '/portfolio/'}>
+      <img src={hero?.cover} alt={hero?.title ?? ''} />
+    </a>
   </section>
 
-  <section class="wrap feed">
-    {first && (
-      <a href={`/portfolio/${first.slug}/`} class="wide">
-        <div class="card"><img src={first.cover} alt={first.title} /></div>
-        <p class="caption">{first.title}<br /><span class="muted">{first.year}</span></p>
-      </a>
-    )}
-    {rest.map((p) => (
-      <a href={`/portfolio/${p.slug}/`}>
-        <div class="card"><img src={p.cover} alt={p.title} loading="lazy" /></div>
-        <p class="caption">{p.title}<br /><span class="muted">{p.year}</span></p>
-      </a>
-    ))}
+  <section class="about">
+    <div class="wrap about-in">
+      <div class="frame">
+        <span class="back" aria-hidden="true"></span>
+        <img src="/img/placeholder-6.svg" alt="Ангелина Зятнина и Екатерина Коняхина" />
+      </div>
+      <div class="about-text">
+        <p class="kicker muted">Кто мы</p>
+        <h2 class="h2"><span class="mark">О студии</span></h2>
+        <p>Мы Ангелина Зятнина и Екатерина Коняхина. Проектируем квартиры, дома и общественные пространства: от планировки и света до мебели и текстиля.</p>
+        <p>Нам важно, чтобы в интерьере было спокойно жить. Поэтому мы работаем с натуральными материалами, мягким светом и сдержанной палитрой.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap works">
+    <div class="works-head">
+      <p class="kicker muted">Портфолио</p>
+      <h2 class="h2"><span class="mark">Проекты</span></h2>
+    </div>
+    <div class="filters" role="tablist">
+      <button type="button" class="on" data-f="all">Все</button>
+      {categories.map((c) => <button type="button" data-f={c}>{c}</button>)}
+    </div>
+    <div class="tiles">
+      {projects.map((p) => (
+        <a href={`/portfolio/${p.slug}/`} class="tile" data-c={p.category}>
+          <img src={p.cover} alt={p.title} loading="lazy" />
+          <span class="over">
+            <span class="t">{p.title}</span>
+            <span class="y">{p.category}, {p.year}</span>
+          </span>
+        </a>
+      ))}
+    </div>
+    <p class="more"><a href="/portfolio/" class="btn">Все проекты</a></p>
   </section>
 </Base>
 
 <style>
-  .intro { padding-top: 1rem; }
-  .brand { font-size: 33.5vw; margin-left: -.05em; white-space: nowrap; }
-  .lead { max-width: 34rem; font-size: clamp(1.1rem, 1.6vw, 1.4rem); margin: 5rem 0 8rem; }
-  .feed { display: grid; grid-template-columns: 1fr 1fr; gap: 60px 20px; padding-bottom: 4rem; }
-  .feed .card { aspect-ratio: 3 / 2; }
-  .wide { grid-column: 1 / -1; }
-  .wide .card { aspect-ratio: 21 / 9; }
-  @media (max-width: 700px) {
-    .feed { grid-template-columns: 1fr; gap: 40px; }
-    .wide .card { aspect-ratio: 3 / 2; }
-    .lead { margin-bottom: 4rem; }
+  .kicker { font-size: .9rem; margin: 0 0 .6rem; letter-spacing: .02em; }
+  .h2 { font-weight: 400; font-size: clamp(2.2rem, 4.5vw, 3.6rem); letter-spacing: -.03em; line-height: 1; margin: 0 0 2rem; }
+  .mark { background: linear-gradient(transparent 70%, color-mix(in srgb, var(--accent) 55%, transparent) 70% 92%, transparent 92%); }
+
+  .hero { display: grid; grid-template-columns: 5fr 7fr; min-height: min(82vh, 820px); }
+  .panel { position: relative; isolation: isolate; background: var(--panel); color: #f2f2f2; display: flex; align-items: flex-end; padding: var(--pad); padding-bottom: clamp(2rem, 6vw, 5rem); overflow: visible; z-index: 1; }
+  .dots { position: absolute; inset: 3rem auto auto var(--pad); width: 50%; height: 30%; background: radial-gradient(#ffffff2e 1.2px, transparent 1.6px) 0 0 / 26px 26px; }
+  .hero-text { position: relative; }
+  .brand { font-size: clamp(4rem, 12vw, 13rem); white-space: nowrap; margin-right: -60%; text-shadow: 0 2px 30px #0004; }
+  .tag { display: inline-block; margin: 1.5rem 0 0; padding: .45rem .9rem; background: var(--accent); color: #141414; }
+  .photo { display: block; overflow: hidden; background: var(--line); }
+  .photo img { width: 100%; height: 100%; object-fit: cover; }
+
+  .about { background: var(--soft); padding: clamp(4rem, 9vw, 8rem) 0; }
+  .about-in { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; max-width: 1200px; margin: auto; }
+  .frame { position: relative; margin: 2rem 0 0 2rem; }
+  .back { position: absolute; inset: -2rem 2rem 2rem -2rem; background: var(--panel); }
+  .frame img { position: relative; aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
+  .about-text p:not(.kicker) { font-size: 1.1rem; max-width: 32rem; }
+
+  .works { padding-block: clamp(4rem, 9vw, 8rem); max-width: 1200px; margin: auto; text-align: center; }
+  .works .h2 { margin-bottom: 1.5rem; }
+  .filters { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem 1.8rem; margin-bottom: 2.5rem; }
+  .filters button { background: none; border: 0; font: inherit; color: var(--muted); cursor: pointer; padding: .2rem 0; border-bottom: 2px solid transparent; }
+  .filters button:hover { color: var(--fg); }
+  .filters .on { color: var(--fg); border-color: var(--accent); }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; text-align: left; }
+  .tile { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--line); }
+  .tile[hidden] { display: none; }
+  .tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+  .over { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 1.2rem; background: color-mix(in srgb, var(--accent) 88%, transparent); color: #141414; opacity: 0; transition: opacity .35s; }
+  .tile:hover .over, .tile:focus-visible .over { opacity: 1; }
+  .tile:hover img { transform: scale(1.04); }
+  .t { font-size: 1.25rem; }
+  .y { font-size: .9rem; opacity: .75; }
+  .more { margin: 3rem 0 0; }
+  .btn { display: inline-block; padding: .8rem 1.8rem; border-radius: 99px; background: var(--fg); color: var(--bg); }
+  .btn:hover { color: var(--bg); opacity: .85; }
+
+  @media (max-width: 800px) {
+    .hero { grid-template-columns: 1fr; }
+    .panel { min-height: 52vh; }
+    .brand { margin-right: 0; font-size: 26vw; }
+    .photo { aspect-ratio: 4 / 3; }
+    .about-in { grid-template-columns: 1fr; }
+    .tiles { grid-template-columns: 1fr 1fr; }
+    .over { opacity: 1; background: linear-gradient(transparent 40%, #000a); color: #fff; }
   }
 </style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filters button');
+  const tiles = document.querySelectorAll<HTMLElement>('.tile');
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    buttons.forEach((x) => x.classList.toggle('on', x === b));
+    tiles.forEach((t) => { t.hidden = b.dataset.f !== 'all' && t.dataset.c !== b.dataset.f; });
+  }));
+</script>
