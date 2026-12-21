@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import { projects } from '../data/projects';
+
+const stack = projects.slice(0, 5);
+const mid = Math.floor(stack.length / 2);
+---
+<Base>
+  <section class="hero wrap">
+    <aside class="left">
+      <hr class="rule" />
+      <p class="caps">Квартиры<br />Дома<br />Пространства<br />Свет</p>
+      <div class="title">
+        <span class="display num">{String(projects.length).padStart(2, '0')}</span>
+        <hr class="rule" />
+        <h1 class="display">Дизайн<br />интерьера</h1>
+        <p class="caps">Москва<br />Петербург<br />Удалённо</p>
+      </div>
+    </aside>
+
+    <div class="stack">
+      {stack.map((p, i) => (
+        <a
+          href={`/portfolio/${p.slug}/`}
+          class="card slab"
+          style={`--o:${i - mid}`}
+          aria-label={p.title}
+        >
+          <img src={p.cover} alt={p.title} loading={i === mid ? 'eager' : 'lazy'} />
+          <span class="label caps">{p.title}</span>
+        </a>
+      ))}
+    </div>
+
+    <aside class="right">
+      <p class="caps">Осн.<br />2026</p>
+      <hr class="rule" />
+      <p class="caps motto">Больше,<br />чем<br />просто<br />красиво</p>
+      <p class="caps end">Свет<br />Фактура<br />Уют<br />Навсегда</p>
+      <hr class="rule" />
+    </aside>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 600px) 1fr;
+    gap: 2rem;
+    padding: 1rem 0 5rem;
+    min-height: 90vh;
+  }
+  .left, .right { display: flex; flex-direction: column; }
+  .left { justify-content: space-between; gap: 3rem; }
+  .left .title { margin-bottom: auto; margin-top: auto; }
+  .right { align-items: flex-end; text-align: right; justify-content: space-between; }
+  .title .rule { margin: 1rem 0 1.4rem; }
+  .num { font-size: clamp(4rem, 8vw, 6.5rem); color: var(--muted); display: block; }
+  h1 { font-size: clamp(2.8rem, 5vw, 4.4rem); margin-bottom: 1.6rem; }
+  .motto { border-left: 1px solid var(--line); padding-left: 2rem; text-align: left; font-size: .9rem; }
+
+  .stack { perspective: 1100px; display: flex; flex-direction: column; gap: 6px; }
+  .slab {
+    position: relative;
+    display: block;
+    height: calc(var(--h, 1) * 170px);
+    transform-origin: center calc(50% - var(--o) * 50%);
+    transform: rotateX(calc(var(--o) * -16deg)) scale(calc(1 - abs(var(--o)) * .02));
+    filter: blur(calc(abs(var(--o)) * 1.2px));
+    transition: transform .5s, filter .5s;
+  }
+  .slab[style*='--o:0'] { --h: 2.6; }
+  .slab:hover { transform: none; filter: none; z-index: 2; }
+  .label {
+    position: absolute; left: 1.2rem; bottom: .8rem; color: #fff;
+    opacity: 0; transition: opacity .3s; text-shadow: 0 1px 6px #000;
+  }
+  .slab:hover .label, .slab[style*='--o:0'] .label { opacity: 1; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .left .caps:first-of-type, .right { display: none; }
+    .stack { order: 2; }
+    .slab { height: calc(var(--h, 1) * 110px); }
+  }
+</style>

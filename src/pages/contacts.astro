@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Контакты">
+  <div class="wrap">
+    <header class="page-head">
+      <hr class="rule" />
+      <h1 class="display">Контакты</h1>
+    </header>
+    <div class="people">
+      <div>
+        <h2>Ангелина Зятнина</h2>
+        <p class="caps">Дизайнер интерьера</p>
+      </div>
+      <div>
+        <h2>Екатерина Коняхина</h2>
+        <p class="caps">Дизайнер интерьера</p>
+      </div>
+    </div>
+    <ul class="caps links">
+      <li>Почта: <a href="mailto:hello@4april.ru">hello@4april.ru</a></li>
+      <li>Телефон: <a href="tel:+70000000000">+7 000 000-00-00</a></li>
+      <li>Telegram: <a href="https://t.me/">@4april</a></li>
+    </ul>
+  </div>
+</Base>
+<style>
+  .people { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; }
+  h2 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 2.2rem; margin: 0; }
+  .links { list-style: none; padding: 2.5rem 0 5rem; margin: 0; font-size: .85rem; }
+</style>

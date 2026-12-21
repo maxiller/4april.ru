@@ -1,0 +1,16 @@
+<button class="theme caps" type="button" aria-label="Переключить тему">
+  <span class="to-light">Светлая</span><span class="to-dark">Тёмная</span>
+</button>
+<style>
+  .theme { background: none; border: 1px solid var(--line); border-radius: 99px; padding: .2rem .9rem; cursor: pointer; }
+  .to-dark { display: none; }
+  :global([data-theme='light']) .to-light { display: none; }
+  :global([data-theme='light']) .to-dark { display: inline; }
+</style>
+<script>
+  document.querySelector('.theme')?.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('theme', next);
+  });
+</script>
